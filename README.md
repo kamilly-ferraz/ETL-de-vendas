@@ -32,3 +32,25 @@ O pipeline é implementado em **Python**, utilizando **pandas** para manipulaç�
    - Mostra os resultados no console.
 <img width="453" height="181" alt="Captura de Tela 2025-11-15 às 17 16 45" src="https://github.com/user-attachments/assets/84f76442-fffb-4093-a208-ae8a55faef97" />
 
+
+---
+
+## 🔹 API com FastAPI
+
+Os dados processados podem ser consultados por uma API, com validação de entrada em Pydantic e documentação automática.
+
+| Rota | O que faz |
+|---|---|
+| `GET /vendas` | Lista as vendas, com filtro por produto e período e paginação |
+| `GET /vendas/resumo` | Soma pedidos e valores por produto |
+| `GET /vendas/{order_id}` | Busca uma venda |
+| `POST /vendas` | Registra uma venda, calcula o total e recusa número repetido |
+
+```bash
+pip install -r requirements.txt
+uvicorn api:app --reload
+```
+
+A documentação interativa fica em `http://localhost:8000/docs`. Para rodar os testes, use `pytest`.
+
+A API é para uso local e não tem autenticação. Executar `main.py` de novo recria o banco a partir do CSV e apaga as vendas registradas pela API.
